@@ -1,0 +1,172 @@
+Project: IndiaMART Buy Leads Automation Chrome Extension
+Date: 2026-04-27
+Repository: https://github.com/sanjaykumar2338/hemantjain282.git
+Branch: main
+
+What was built
+---------------
+A Chrome Extension for IndiaMART seller Buy Leads automation.
+
+The extension scans visible Buy Lead cards on IndiaMART, reads the lead title,
+matches it with user-defined positive keywords, skips leads with negative
+keywords, applies optional filters, processes matching leads, and sends lead
+data to Google Sheets.
+
+Main features completed
+-----------------------
+1. Settings page UI based on the provided screenshot style.
+2. Enable/disable automation toggle.
+3. Start and Stop controls in settings page and popup.
+4. Positive keyword list.
+   - Lead title must contain at least one positive keyword.
+5. Negative keyword list.
+   - Lead is skipped if title contains any negative keyword.
+6. Optional filters:
+   - State
+   - Category
+   - Quantity
+   - Order value
+   - GST verified
+7. Auto-scroll to load more leads.
+8. Safe delay between actions.
+9. Configurable scan interval from 10 to 30 seconds.
+10. Matching lead action modes:
+   - Click contact/reply button
+   - Open lead/card link
+   - Export only
+11. Lead data extraction.
+12. Google Sheet export through Apps Script webhook.
+13. Duplicate prevention using chrome.storage.local.
+14. Stored settings using chrome.storage.local.
+15. Debug logs in the settings page and browser console.
+16. Advanced CSS selectors for tuning IndiaMART page matching.
+17. Installation and testing guide in README.md.
+
+Google Sheet fields
+-------------------
+The extension exports these fields:
+
+1. Lead title
+2. Buyer requirement/details
+3. Location
+4. Time posted
+5. Quantity
+6. Order value
+7. Category
+8. Matched keyword
+9. Page URL
+10. Processed time
+
+Project files
+-------------
+indiamart-buy-leads-automation/manifest.json
+- Chrome extension manifest.
+- Uses Manifest V3.
+- Registers background service worker, content script, popup, options page,
+  permissions, and IndiaMART/Google Apps Script host permissions.
+
+indiamart-buy-leads-automation/background.js
+- Handles extension install defaults.
+- Stores logs.
+- Receives lead export requests.
+- Sends matching lead data to the configured Google Sheet webhook.
+
+indiamart-buy-leads-automation/content.js
+- Runs on IndiaMART pages.
+- Scans visible lead cards.
+- Extracts title, details, location, time posted, quantity, order value,
+  category, GST verified status, page URL, and processed time.
+- Matches positive and negative keywords.
+- Applies optional filters.
+- Prevents duplicate processing.
+- Auto-scrolls.
+- Clicks contact/open action depending on settings.
+
+indiamart-buy-leads-automation/settings.html
+- Full settings page.
+- Includes keyword controls, filters, automation timing, Google Sheet webhook,
+  advanced selectors, logs, and action buttons.
+
+indiamart-buy-leads-automation/settings.js
+- Loads and saves settings.
+- Manages tag inputs.
+- Handles Start, Stop, clear logs, and clear processed leads.
+- Renders debug logs.
+
+indiamart-buy-leads-automation/styles.css
+- Styling for settings page and popup.
+- Matches the clean card-based UI direction from the provided screenshot.
+
+indiamart-buy-leads-automation/popup.html
+- Small extension popup UI.
+
+indiamart-buy-leads-automation/popup.js
+- Popup Start/Stop behavior.
+- Opens settings page.
+- Shows processed lead count.
+
+indiamart-buy-leads-automation/google-apps-script.gs
+- Google Apps Script webhook for writing lead rows into Google Sheets.
+- Creates the Leads sheet and header row if needed.
+
+indiamart-buy-leads-automation/README.md
+- Installation guide.
+- Google Sheet setup guide.
+- Testing checklist.
+- Advanced selector tuning notes.
+- Safety notes.
+
+Validation performed
+--------------------
+The JavaScript files were checked with Node syntax validation:
+
+node --check background.js
+node --check content.js
+node --check settings.js
+node --check popup.js
+
+The manifest was checked with JSON parsing.
+
+Git work completed
+------------------
+1. Initialized Git repository in:
+   /Applications/XAMPP/xamppfiles/htdocs/fiverr/hemantjain282
+
+2. Added remote:
+   origin https://github.com/sanjaykumar2338/hemantjain282.git
+
+3. Set branch:
+   main
+
+4. Created initial commit:
+   44219e3 Initial Chrome extension
+
+5. Pushed to:
+   origin/main
+
+How to install extension
+------------------------
+1. Open Chrome.
+2. Go to chrome://extensions.
+3. Enable Developer mode.
+4. Click Load unpacked.
+5. Select:
+   indiamart-buy-leads-automation
+
+How to test safely
+------------------
+1. Open the extension settings.
+2. Add at least one positive keyword.
+3. Keep action mode as Export only for first test.
+4. Add Google Sheet webhook URL.
+5. Open IndiaMART seller Buy Leads page.
+6. Click Start.
+7. Confirm logs appear in settings.
+8. Confirm matching leads are exported to Google Sheet.
+9. After export testing works, switch action mode to Click contact/reply button.
+
+Important note
+--------------
+IndiaMART may change its page HTML/classes. If the extension does not identify
+cards, titles, or buttons correctly, use the Advanced page selectors in the
+settings page to provide exact CSS selectors.
