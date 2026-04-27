@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IndiaMART Lead Automation Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <form id="settingsForm" class="panel">
+        <header class="header">
+          <div>
+            <h1>IndiaMART Lead Automation</h1>
+            <p>Filter Buy Leads, process matching cards, and export lead data to Google Sheets.</p>
+          </div>
+          <label class="toggle">
+            <input id="enabled" type="checkbox">
+            <span></span>
+            <strong>Enable</strong>
+          </label>
+        </header>
+
+        <section class="notice">
+          <strong>Lead matching rule</strong>
+          <span>A lead is processed when the title contains at least one positive keyword and contains no negative keywords. Optional filters are applied after keyword matching.</span>
+        </section>
+
+        <section class="filter-section and-section">
+          <div class="section-title">
+            <span class="badge badge-green">MATCH</span>
+            <h2>Required Filters</h2>
+            <small>These conditions must pass</small>
+          </div>
+
+          <div class="field">
+            <label for="positiveInput">Positive title keywords</label>
+            <div class="tag-input" data-list="positiveKeywords">
+              <div class="tags" id="positiveKeywordsTags"></div>
+              <input id="positiveInput" type="text" placeholder="Type & press Enter">
+            </div>
+            <p>Lead title must include at least one of these keywords.</p>
+          </div>
+
+          <div class="field">
+            <label for="negativeInput">Negative title keywords</label>
+            <div class="tag-input" data-list="negativeKeywords">
+              <div class="tags" id="negativeKeywordsTags"></div>
+              <input id="negativeInput" type="text" placeholder="Type & press Enter">
+            </div>
+            <p>Lead is skipped when the title includes any of these keywords.</p>
+          </div>
+        </section>
+
+        <div class="divider"><span>AND</span></div>
+
+        <section class="filter-section optional-section">
+          <div class="section-title">
+            <span class="badge badge-orange">OPTIONAL</span>
+            <h2>Additional Filters</h2>
+            <small>Leave empty to ignore</small>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="statesInput">States</label>
+              <div class="tag-input" data-list="states">
+                <div class="tags" id="statesTags"></div>
+                <input id="statesInput" type="text" placeholder="e.g. Gujarat">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="categoriesInput">Categories</label>
+              <div class="tag-input" data-list="categories">
+                <div class="tags" id="categoriesTags"></div>
+                <input id="categoriesInput" type="text" placeholder="e.g. Adhesive">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="minQuantity">Quantity >=</label>
+              <input id="minQuantity" type="number" min="0" placeholder="e.g. 100">
+            </div>
+
+            <div class="field">
+              <label for="minOrderValue">Order value >=</label>
+              <input id="minOrderValue" type="number" min="0" placeholder="e.g. 20000">
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input id="gstVerifiedOnly" type="checkbox">
+            <span>Only GST verified leads</span>
+          </label>
+        </section>
+
+        <section class="filter-section">
+          <div class="section-title">
+            <span class="badge badge-blue">RUN</span>
+            <h2>Automation Timing</h2>
+            <small>Safe pacing for page actions</small>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="scanIntervalSeconds">Scan every seconds</label>
+              <input id="scanIntervalSeconds" type="number" min="10" max="30" step="1">
+              <p>Allowed range: 10 to 30 seconds.</p>
+            </div>
+
+            <div class="field">
+              <label for="actionDelaySeconds">Delay between actions</label>
+              <input id="actionDelaySeconds" type="number" min="2" max="60" step="1">
+            </div>
+
+            <div class="field">
+              <label for="maxLeadsPerScan">Max leads per scan</label>
+              <input id="maxLeadsPerScan" type="number" min="1" max="20" step="1">
+            </div>
+
+            <div class="field">
+              <label for="clickMode">Action after match</label>
+              <select id="clickMode">
+                <option value="contact">Click contact/reply button</option>
+                <option value="open">Open lead/card link</option>
+                <option value="none">Export only</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input id="autoScroll" type="checkbox">
+            <span>Auto-scroll to load more leads</span>
+          </label>
+        </section>
+
+        <section class="filter-section">
+          <div class="section-title">
+            <span class="badge badge-blue">SHEET</span>
+            <h2>Google Sheet Export</h2>
+            <small>Apps Script web app URL</small>
+          </div>
+
+          <div class="field">
+            <label for="googleSheetWebhookUrl">Google Sheet webhook URL</label>
+            <input id="googleSheetWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </section>
+
+        <details class="advanced">
+          <summary>Advanced page selectors</summary>
+          <div class="grid">
+            <div class="field">
+              <label for="cardSelector">Lead card selector</label>
+              <input id="cardSelector" type="text" placeholder="Optional CSS selector">
+            </div>
+            <div class="field">
+              <label for="titleSelector">Lead title selector</label>
+              <input id="titleSelector" type="text" placeholder="Optional CSS selector">
+            </div>
+            <div class="field">
+              <label for="contactButtonSelector">Contact button selector</label>
+              <input id="contactButtonSelector" type="text" placeholder="Optional CSS selector">
+            </div>
+          </div>
+        </details>
+
+        <footer class="actions">
+          <button type="button" id="startButton" class="secondary">Start</button>
+          <button type="button" id="stopButton" class="secondary">Stop</button>
+          <button type="button" id="clearProcessedButton" class="ghost">Clear Processed Leads</button>
+          <button type="button" id="clearLogsButton" class="ghost">Clear Logs</button>
+          <button type="submit" class="primary">Save Settings</button>
+        </footer>
+
+        <section class="logs">
+          <div class="section-title compact">
+            <h2>Debug Logs</h2>
+            <small id="statusText">Not saved yet</small>
+          </div>
+          <pre id="logsOutput"></pre>
+        </section>
+      </form>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>
